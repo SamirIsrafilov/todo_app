@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreTaskRequest;
+use App\Http\Requests\UpdateTaskRequest;
+use App\Models\Task;
 use App\Services\TaskService;
 
 
@@ -33,4 +35,29 @@ public function index(){
             ->route('tasks.index')
             ->with('success', 'Tapşrıq əlavə olundu');
     }
+
+    public function edit(Task $task){
+        return view('tasks.edit', compact('task'));
+    }
+
+    public function update(UpdateTaskRequest $request, Task $task){
+        $this->taskService->update($task, $request->validated());
+
+        return redirect()
+        ->route('tasks.index')
+        ->with('success', 'Tapşırıq yeniləndi');
+
+
+    }
+
+
+    public function destroy(Task $task){
+        $this->taskService->delete($task);
+
+
+        return redirect()
+        ->route('tasks.index')
+        ->with('Success','Tapşırıq silindi.');
+    }
+
 }

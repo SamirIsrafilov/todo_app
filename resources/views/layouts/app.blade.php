@@ -152,6 +152,42 @@
         .empty {
             color: #6b7280;
         }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        .actions form {
+            margin: 0;
+        }
+
+        .btn-small {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            text-decoration: none;
+            background: #e5e7eb;
+            color: #1f2937;
+            border: 0;
+            cursor: pointer;
+        }
+
+        .btn-small:hover {
+            background: #d1d5db;
+        }
+
+        .btn-small.danger {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .btn-small.danger:hover {
+            background: #fecaca;
+        }
     </style>
 </head>
 

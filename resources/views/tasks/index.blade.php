@@ -24,6 +24,7 @@
                         <th>Təsvir</th>
                         <th>Status</th>
                         <th>Tarix</th>
+                        <th>Əməliyyatlar</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -40,6 +41,16 @@
                                 @endif
                             </td>
                             <td>{{ $task->created_at->format('d.m.Y H:i') }}</td>
+                            <td class="actions">
+                                <a href="{{ route('tasks.edit', $task) }}" class="btn-small">Redaktə</a>
+
+                                <form action="{{ route('tasks.destroy', $task) }}" method="POST"
+                                    onsubmit="return confirm('Bu tapşırığı silmək istədiyinizə əminsiniz?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn-small danger">Sil</button>
+                                </form>
+                            </td>
                         </tr>
                     @endforeach
                 </tbody>

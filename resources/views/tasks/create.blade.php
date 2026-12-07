@@ -5,6 +5,7 @@
 @section('content')
     <div class="card">
         <h1>Yeni tapşırıq</h1>
+        <p><a href="{{ route('tasks.index') }}">← Siyahıya qayıt</a></p>
 
         @if (session('success'))
             <div class="alert">{{ session('success') }}</div>

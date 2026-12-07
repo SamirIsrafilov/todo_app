@@ -2,36 +2,35 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\Task;
+use App\Http\Requests\StoreTaskRequest;
+use App\Services\TaskService;
+
 
 class TaskController extends Controller
 {
+
+public function __construct(
+    private TaskService $taskService
+){}
+
+public function index(){
+    $tasks=$this->taskService->getAll();
+    return view('tasks.index',compact('tasks'));
+}
+
     public function create()
     {
         return view('tasks.create');
     }
 
 
-    public function store(Request $request)
+    public function store(StoreTaskRequest $request)
     {
-        $validted = $request->validate(
-            [
-                'title' => 'required|string|max:255',
-                'description' => 'nullable|string|max:1000',
-            ],
-            [
-                'title.required' => 'Başlıq mütləq daxil edilməlidir.',
-                'title.max' => 'Başlıq 255 simvoldan çox ola bilməz.',
-                'description.max' => 'Təsvir 1000 simvoldan çox ola bilməz.'
-            ]
-
-        );
-
-        Task::create($validted);
+      
+       $this->taskService->create($request->validated());
 
         return redirect()
-            ->route('tasks.create')
+            ->route('tasks.index')
             ->with('success', 'Tapşrıq əlavə olundu');
     }
 }

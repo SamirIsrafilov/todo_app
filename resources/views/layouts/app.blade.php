@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title', 'Tapşırıqlar')</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: system-ui, sans-serif; background: #f4f5f7; margin: 0; color: #1f2937; }
+        .container { max-width: 560px; margin: 48px auto; padding: 0 16px; }
+        .card { background: #fff; border-radius: 10px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+        h1 { margin: 0 0 20px; font-size: 22px; }
+        label { display: block; font-weight: 600; margin-bottom: 6px; }
+        input, textarea { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font: inherit; }
+        input:focus, textarea:focus { outline: 2px solid #2563eb; border-color: transparent; }
+        .field { margin-bottom: 16px; }
+        .error { color: #b91c1c; font-size: 14px; margin-top: 4px; }
+        .alert { background: #dcfce7; color: #166534; padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; }
+        button { background: #2563eb; color: #fff; border: 0; padding: 10px 18px; border-radius: 6px; font: inherit; cursor: pointer; }
+        button:hover { background: #1d4ed8; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        @yield('content')
+    </div>
+</body>
+</html>

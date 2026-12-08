@@ -3,6 +3,10 @@
 @section('title', 'Tapşırıqlar')
 
 @section('content')
+    @php
+        $query = request()->except(['page', 'status']);
+    @endphp
+
     <div class="card">
         <div class="header">
             <h1>Tapşırıqlar</h1>
@@ -14,17 +18,39 @@
         @endif
 
         <div class="filters">
-            <a href="{{ route('tasks.index') }}"
-               class="{{ $status === null ? 'active' : '' }}">Hamısı</a>
-            <a href="{{ route('tasks.index', ['status' => 'pending']) }}"
-               class="{{ $status === 'pending' ? 'active' : '' }}">Gözləyən</a>
-            <a href="{{ route('tasks.index', ['status' => 'completed']) }}"
-               class="{{ $status === 'completed' ? 'active' : '' }}">Tamamlanmış</a>
+            <a href="{{ route('tasks.index', $query) }}"
+               class="{{ $status === null ? 'active' : '' }}">Hamısı ({{ $counts['all'] }})</a>
+            <a href="{{ route('tasks.index', $query + ['status' => 'pending']) }}"
+               class="{{ $status === 'pending' ? 'active' : '' }}">Gözləyən ({{ $counts['pending'] }})</a>
+            <a href="{{ route('tasks.index', $query + ['status' => 'completed']) }}"
+               class="{{ $status === 'completed' ? 'active' : '' }}">Tamamlanmış ({{ $counts['completed'] }})</a>
         </div>
+
+        <form action="{{ route('tasks.index') }}" method="GET" class="search">
+            @if ($status)
+                <input type="hidden" name="status" value="{{ $status }}">
+            @endif
+
+            <input type="text" name="search" value="{{ $search }}"
+                   placeholder="Başlıq və ya təsvirdə axtar" maxlength="100">
+
+            <select name="sort" onchange="this.form.submit()">
+                <option value="newest" @selected($sort === 'newest')>Əvvəl yenilər</option>
+                <option value="oldest" @selected($sort === 'oldest')>Əvvəl köhnələr</option>
+            </select>
+
+            <button type="submit">Axtar</button>
+
+            @if ($search !== '')
+                <a href="{{ route('tasks.index', request()->except(['page', 'search'])) }}" class="btn-small">Təmizlə</a>
+            @endif
+        </form>
 
         @if ($tasks->isEmpty())
             <p class="empty">
-                @if ($status === 'completed')
+                @if ($search !== '')
+                    "{{ $search }}" üzrə nəticə tapılmadı.
+                @elseif ($status === 'completed')
                     Tamamlanmış tapşırıq yoxdur.
                 @elseif ($status === 'pending')
                     Gözləyən tapşırıq yoxdur.
@@ -80,6 +106,11 @@
                     @endforeach
                 </tbody>
             </table>
+
+            <div class="pager">
+                <span class="total">Tapılan: {{ $tasks->total() }}</span>
+                {{ $tasks->links('pagination::default') }}
+            </div>
         @endif
     </div>
 @endsection

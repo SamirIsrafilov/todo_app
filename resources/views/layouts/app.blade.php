@@ -217,6 +217,73 @@
             text-decoration: line-through;
             color: #9ca3af;
         }
+
+        .search {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .search input[type="text"] {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .search select {
+            width: auto;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font: inherit;
+            background: #fff;
+        }
+
+        .pager {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pager .total {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .pagination {
+            display: flex;
+            gap: 4px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .pagination li a,
+        .pagination li span {
+            display: block;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            text-decoration: none;
+            background: #e5e7eb;
+            color: #1f2937;
+        }
+
+        .pagination li a:hover {
+            background: #d1d5db;
+        }
+
+        .pagination li.active span {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        .pagination li.disabled span {
+            opacity: .5;
+        }
     </style>
 </head>
 

@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\IndexTaskRequest;
 use App\Http\Requests\StoreTaskRequest;
-use App\Http\Requests\ToggleTaskRequest;
 use App\Http\Requests\UpdateTaskRequest;
 use App\Models\Task;
 use App\Services\TaskService;
@@ -19,15 +18,23 @@ public function __construct(
 ){}
 
 public function index(IndexTaskRequest $request){
-    $status=$request->validated('status');
-    $tasks=$this->taskService->getAll($status);
-    return view('tasks.index',compact('tasks', 'status'));
+   
+$filters=$request->validated();
+
+return view('tasks.index',[
+    'tasks'=>$this->taskService->paginate($filters),
+    'counts'=>$this->taskService->getCounts(),
+    'status'=>$filters['status']??null,
+    'search'=>$filters['search']?? '',
+    'sort'=> $filters['sort']??'newest',
+]);
+
 }
 
-    public function create()
-    {
-        return view('tasks.create');
-    }
+public function create(){
+    return view('tasks.create');
+}
+
 
 
     public function store(StoreTaskRequest $request)
@@ -61,7 +68,7 @@ public function index(IndexTaskRequest $request){
         ->with('success','Tapşırıq silindi.');
     }
 
-    public function toggle(ToggleTaskRequest $request,Task $task){
+    public function toggle(Task $task){
         $this->taskService->toggleStatus($task);
 
         return back()->with(

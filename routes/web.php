@@ -12,4 +12,5 @@ Route::controller(TaskController::class)->group(function () {
     Route::get('/{task}/edit', 'edit')->name('tasks.edit');
     Route::put('/{task}', 'update')->name('tasks.update');
     Route::delete('/{task}', 'destroy')->name('tasks.destroy');
+    Route::patch('/{task}/toggle', 'toggle')->name('tasks.toggle');
 });

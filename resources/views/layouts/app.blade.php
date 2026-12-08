@@ -188,6 +188,35 @@
         .btn-small.danger:hover {
             background: #fecaca;
         }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .filters a {
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 14px;
+            text-decoration: none;
+            background: #e5e7eb;
+            color: #1f2937;
+        }
+
+        .filters a:hover {
+            background: #d1d5db;
+        }
+
+        .filters a.active {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        .done-text {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
     </style>
 </head>
 

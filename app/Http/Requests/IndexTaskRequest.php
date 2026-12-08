@@ -19,9 +19,20 @@ class IndexTaskRequest extends FormRequest
     #[Override]
     protected function prepareForValidation(): void
     {
+
+        $data = [];
+
         if (! in_array($this->query('status'), ['completed', 'pending'], true)) {
-            $this->merge(['status' => null]);
+            $data['status'] = null;
         }
+
+        if (! in_array($this->query('sort'), ['newst', 'oldest'], true)) {
+            $data['sort'] = null;
+        }
+
+
+        $data['search'] = mb_substr(trim((string) $this->query('search')), 0, 100);
+        $this->merge($data);
     }
 
 
@@ -29,6 +40,8 @@ class IndexTaskRequest extends FormRequest
     {
         return [
             'status' => ['nullable', Rule::in(['completed', 'pending'])],
+            'sort' => ['nullable', Rule::in(['newst', 'oldest'])],
+            'search' => ['nullable', 'string', 'max:100'],
         ];
     }
 }
